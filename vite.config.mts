@@ -66,7 +66,7 @@ export const config: UserConfigFnPromise = async ({ mode, command }) => {
           // Use the top two segments of the path as the prefix.
           const [parentDirName, dirName] = path
             .dirname(filename)
-            .split(path.sep)
+            .split(/[/\\]/)
             .slice(-2)
             .map((dir) => dir.toLowerCase());
 
